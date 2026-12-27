@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Raj ❤️ Muskan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      font-family: Arial;
+      text-align: center;
+      padding: 25px 12px;
+      color: #7a1644;
+    }
+    .game {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      max-width: 400px;
+      margin: 30px auto;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 20px;
+      background: #ff69a4;
+      color: white;
+      font-size: 17px;
+    }
+    h1 { color: #ed347c; }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <h1>Raj ❤️ Muskan</h1>
+    <h3>Love Quiz 💕</h3>
+    <p id="question">Who is the cutest couple?</p>
+    <div id="answers"></div>
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Who is the cutest couple?",
+        a: ["Raj & Muskan ❤️", "Other couple"],
+        correct: 0
+      },
+      {
+        q: "Who says I Love You more?",
+        a: ["Raj", "Muskan"],
+        correct: 1
+      },
+      {
+        q: "What is our special date?",
+        a: ["5 August ❤️", "10 January"],
+        correct: 0
+      },
+      {
+        q: "Who is more romantic?",
+        a: ["Raj", "Muskan"],
+        correct: 0
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      if (current >= questions.length) {
+        document.getElementById("question").innerText =
+          "Our Love Story ❤️";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("result").innerText =
+          "Your Score: " + score + "/4 💕 Forever Together!";
+        return;
+      }
+
+      let q = questions[current];
+      document.getElementById("question").innerText = q.q;
+      document.getElementById("answers").innerHTML = "";
+
+      q.a.forEach((answer, index) => {
+        let btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = function() {
+          if (index === q.correct) score++;
+          current++;
+          showQuestion();
+        };
+        document.getElementById("answers").appendChild(btn);
+      });
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
